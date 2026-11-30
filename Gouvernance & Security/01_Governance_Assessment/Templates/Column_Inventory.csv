@@ -1,1 +1,1 @@
-
+catalog_name,schema_name,table_name,column_name,ordinal_position,data_type,is_nullable,column_description,business_definition,sensitivity_level,personal_data_flag,tag_name,tag_value,data_owner,validation_status,comments
