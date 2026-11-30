@@ -1,3 +1,7 @@
+## Présentation Azure Databricks Data Governance
+
+https://learn.microsoft.com/fr-fr/training/modules/govern-unity-catalog-objects/1-introduction?pivots=text
+
 Une gouvernance efficace des données nécessite plus que le contrôle de l’accès : elle exige une visibilité sur vos ressources de données, la responsabilité de la façon dont elles sont utilisées et les mécanismes d’application qui s’adaptent à votre organisation. À mesure que les plateformes de données augmentent en complexité, la gestion des définitions de tables, le suivi de la traçabilité des données, l’application des stratégies de rétention et le partage des données de manière sécurisée deviennent de plus en plus difficiles. Unity Catalog dans Azure Databricks fournit la base d’une gouvernance complète qui répond à ces défis par le biais de la gestion centralisée des métadonnées et de l’application des stratégies.
 
 Lorsque vous régissez des objets catalogue Unity, vous travaillez sur plusieurs fonctionnalités interconnectées. Vous documentez des tables et des colonnes avec des commentaires et des balises qui aident les consommateurs de données à découvrir et à comprendre vos ressources. Vous implémentez le contrôle d’accès basé sur les attributs (ABAC) à l’aide de balises et de stratégies régies qui appliquent automatiquement des autorisations affinées. Vous configurez des stratégies de rétention des données à l’aide de Delta Lake et de l’optimisation VACUUM prédictive pour gérer les coûts de stockage et répondre aux exigences de conformité.
@@ -6,4 +10,4 @@ Au-delà du contrôle d’accès, la gouvernance s’étend au suivi de la traç
 
 Ce module vous guide tout au long de l’implémentation de ces fonctionnalités de gouvernance dans votre environnement Azure Databricks. Vous explorez des techniques pour préserver les métadonnées, appliquer des stratégies à grande échelle, gérer le cycle de vie des données et partager des données en toute sécurité. En maîtrisant ces concepts, vous vous positionnez pour créer des plateformes de données qui équilibrent l’accessibilité avec le contrôle, ce qui permet à votre organisation de dériver de la valeur des données tout en respectant ses obligations de gouvernance.
 
-https://learn.microsoft.com/fr-fr/training/modules/govern-unity-catalog-objects/1-introduction?pivots=text
+
