@@ -1,0 +1,2 @@
+
+source_table,target_table,source_column,target_column,lineage_level,entity_type,entity_id,workspace_id,last_observed_event,lineage_source,lineage_validated,comments
