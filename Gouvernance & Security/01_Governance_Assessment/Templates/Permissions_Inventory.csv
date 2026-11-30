@@ -1,0 +1,2 @@
+
+securable_type,catalog_name,schema_name,table_name,principal_type,principal_name,privilege_type,grantor,source_view,row_filter_present,column_mask_present,workspace_binding,review_status,risk_level,comments
