@@ -1,0 +1,2 @@
+
+catalog_name,schema_name,table_name,table_type,storage_format,storage_type,table_owner,business_domain,table_description,created_at,last_altered,classification,data_owner,has_tags,has_lineage,has_retention_policy,assessment_status,comments
