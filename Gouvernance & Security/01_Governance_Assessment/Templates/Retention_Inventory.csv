@@ -1,0 +1,2 @@
+
+catalog_name,schema_name,table_name,storage_format,storage_type,log_retention_duration,deleted_file_retention_duration,last_vacuum_observed,business_retention_period,legal_basis,legal_hold_status,policy_owner,validation_status,comments
