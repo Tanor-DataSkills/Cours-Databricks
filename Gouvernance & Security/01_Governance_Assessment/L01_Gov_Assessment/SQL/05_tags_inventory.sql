@@ -6,6 +6,7 @@ Objectif : Ce script constitue un socle d'audit et d'inventaire des métadonnée
 la classification des données (ex. PII, RGPD, confidentialite) et l'adoption des standards de gouvernance.
 
 Contrôles à effectuer : 
+À examiner : Tables sans tag / Colonnes sans classification / Tags non standardisés / Valeurs incohérentes / Tags métier manquants / Tags de sensibilité manquants.
 
 Usage en gouvernance Databricks : 
 ======================================================================================================================================================================================================*/
