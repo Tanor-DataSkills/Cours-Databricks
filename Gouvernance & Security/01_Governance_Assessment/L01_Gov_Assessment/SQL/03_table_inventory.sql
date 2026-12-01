@@ -3,13 +3,10 @@
                                                                  M04 : TABLE AND VIEW INVENTORY
 
 Objectif : Cette requête est un classique pour construire un inventaire exhaustif des objets tabulaires (tables et vues) accessibles à l'utilisateur ou au service principal exécutant la requête à travers les catalogues.
-  
-Contrôles à effectuer : 
-Catalog sans description / Catalog sans propriétaire clairement identifié / Catalogs techniques non documentés / Catalogs de production / Catalogs de développement ou de test
-/ Catalogs contenant des données fournisseurs ou sensibles.
-Ne déduisez pas le caractère production d'un catalog uniquement à partir de son nom. Faites valider son environnement par le responsable de plateforme.
 
-Usage en gouvernance Databricks : 
+Usage en gouvernance Databricks : Elle permet notamment de distinguer : MANAGED TABLE / EXTERNAL TABLE / VIEW / MATERIALIZED VIEW ou autres types exposés par l'environnement.
+
+Il faudra conserver les valeurs réelles retournées par Databricks plutôt que supposer une liste exhaustive de types.
 
 ie: v_monthly_revenue et tmp_churn_test sans COMMENT : deux candidats typiques pour une règle de conformité demandant une description métier obligatoire en zone gold ou un nettoyage des objets de test anciens en sandbox.
 
