@@ -1,7 +1,15 @@
 
--- =========================================================
--- M06A : CATALOG TAGS
--- =========================================================
+/*=================================================================================================================================================================================================
+                                                               M06A : CATALOG TAGS
+
+Objectif : Ce script constitue un socle d'audit et d'inventaire des métadonnées. Il permet d'extraire l'ensemble des tags posés à différents niveaux hiérarchiques du catalogue afin de contrôler la conformité, 
+la classification des données (ex. PII, RGPD, confidentialite) et l'adoption des standards de gouvernance.
+
+Contrôles à effectuer : 
+
+Usage en gouvernance Databricks : 
+======================================================================================================================================================================================================*/
+
 
 SELECT *
 FROM system.information_schema.catalog_tags
