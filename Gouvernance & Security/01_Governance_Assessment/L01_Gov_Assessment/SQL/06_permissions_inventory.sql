@@ -1,3 +1,20 @@
+/*=================================================================================================================================================================================================
+                                    M07A : CATALOG PRIVILEGES - M07B : SCHEMA PRIVILEGES - M07C : TABLE PRIVILEGES - M07D : ROW FILTERS - M07E : COLUMN MASKS
+
+Objectif : Ces cinq requêtes interrogent les tables système de Unity Catalog (system.information_schema) afin d'auditer les droits d'accès et les règles de sécurité fine des données. 
+Dans un projet de gouvernance Databricks (où M07A à M07E correspondent typiquement à des contrôles d'audit ou points de contrôle de maturité), 
+elles permettent de cartographier qui peut accéder à quoi et comment les données sensibles sont filtrées ou masquées.
+C'est un module essentiel avant de définir l'ABAC.
+
+Bonnes pratiques d'audit en gouvernance :
+
+- Principe du moindre privilège : Repérer les grantee individuels (ex. j.dupont@entreprise.com dans M07C) alors que l'accès devrait passer par des groupes IdP (analysts_fr).
+
+- Vérification de la chaîne d'accès : S'assurer qu'un SELECT sur une table (M07C) est bien accompagné de USE SCHEMA (M07B) et USE CATALOG (M07A) pour les groupes concernés.
+
+- Couverture du masquage et du filtrage : Croiser M07C avec M07D et M07E pour vérifier que les tables contenant des données personnelles ou sensibles ont bien un filtre de lignes 
+  ou un masque de colonnes actif, et auditer le code des fonctions référencées (filter_function, mask_function) pour s'assurer qu'aucun groupe privilégié n'est oublié ou mal nommé.
+======================================================================================================================================================================================================*/
 
 -- =========================================================
 -- M07A : CATALOG PRIVILEGES
