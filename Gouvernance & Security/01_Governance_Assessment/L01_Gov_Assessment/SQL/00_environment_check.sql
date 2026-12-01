@@ -1,17 +1,17 @@
 
-=====================================================================================================================================================================================================
+/*=====================================================================================================================================================================================================
 --                                                              M01 : ENVIRONMENT CHECK
 --                                                              Mode : READ ONLY
 
-/* Objectif : Faire un contrôle de prérequis et de périmètre en lecture seule. Dans un projet de gouvernance Databricks (basé sur Unity Catalog), il sert à valider ce que l'identité d'exécution peut voir
+ Objectif : Faire un contrôle de prérequis et de périmètre en lecture seule. Dans un projet de gouvernance Databricks (basé sur Unity Catalog), il sert à valider ce que l'identité d'exécution peut voir
   et quels schémas/tables système sont accessibles avant de lancer des audits de permissions, de lignage (lineage) ou de volumétrie.
   
-  Résultat attendu : Liste des catalogs accessibles / Identité utilisée pour l'audit / Confirmation de l'accès à Information Schema / Identification des schémas système disponibles.*/
+  Résultat attendu : Liste des catalogs accessibles / Identité utilisée pour l'audit / Confirmation de l'accès à Information Schema / Identification des schémas système disponibles.
 ====================================================================================================================================================================================================
 
 -- 1. Catalogs visibles 
 -- Liste tous les catalogues Unity Catalog sur lesquels l'utilisateur courant possède au moins un privilège (BROWSE, USE CATALOG, etc.). 
--- Un catalogue absent ici n'est pas forcément inexistant : il peut être masqué par l'absence de droits
+-- Un catalogue absent ici n'est pas forcément inexistant : il peut être masqué par l'absence de droits*/
   
 SHOW CATALOGS;
 
