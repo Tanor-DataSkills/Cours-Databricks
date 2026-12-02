@@ -1,12 +1,29 @@
 
-# ============================================================
-#                                                             DATABRICKS GOVERNANCE ASSESSMENT
-#                                                              PHASE 1 - DISCOVERY EXPORT
-#                                                               READ ONLY
+# =================================================================================================================================================================================================================
+"""                                                           DATABRICKS GOVERNANCE ASSESSMENT
+                                                                  PHASE 1 - DISCOVERY EXPORT
+                                                                    READ ONLY
 
-# Ce notebook Python permet: d'éxécuter les requêtes d'inventaire / Récupère les résultats / Gère les erreurs indépendamment par module / Produit les fichiers CSV / Ajoute un statut de collecte / 
+# Objectif : Ce notebook Python permet: d'éxécuter les requêtes d'inventaire / Récupère les résultats / Gère les erreurs indépendamment par module / Produit les fichiers CSV / Ajoute un statut de collecte / 
 # Conserve une trace de l'exécution.
-# ============================================================
+
+Précautions avant production :
+
+- Remplacer le chemin fictif par un Volume existant et autorisé.
+
+- Vérifier les privilèges de lecture et d'écriture.
+
+- Vérifier que le mode errorifexists est compatible avec la stratégie de conservation des exports.
+
+- Protéger les inventaires de permissions, qui peuvent eux-mêmes constituer des informations sensibles.
+
+- Ne pas exporter de valeurs métier ou de données personnelles inutiles.
+
+- Ajouter une journalisation sécurisée des exécutions.
+
+Ce notebook est une première version du collecteur. Les modules Lineage, Audit et Retention seront intégrés dans une deuxième version avec des contrôles de disponibilité spécifiques.
+"""
+# ==============================================================================================================================================================================================================
 
 from datetime import datetime, timezone
 from functools import reduce
