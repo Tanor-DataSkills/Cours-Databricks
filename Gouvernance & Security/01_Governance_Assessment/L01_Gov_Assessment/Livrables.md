@@ -40,6 +40,11 @@ Livrables de référence
 
 - 1 rapport technique.
 
+
+
+<img width="1068" height="771" alt="image" src="https://github.com/user-attachments/assets/2df94433-5f18-40a0-a17e-f325c58fe716" />
+
+
 - 1 rapport exécutif.
 
 - 1 backlog de remédiation.
