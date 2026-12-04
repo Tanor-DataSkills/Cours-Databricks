@@ -1,13 +1,34 @@
-## Présentation Azure Databricks Data Governance
+# Kit « Gouvernance Azure Databricks » – ETI automobile
 
-https://learn.microsoft.com/fr-fr/training/modules/govern-unity-catalog-objects/1-introduction?pivots=text
+Repo *governance-as-code* pour 1 metastore Unity Catalog (France Central) et 3 workspaces (dev / uat / prod).
+Les données et jobs sont supposés déjà en production : le kit ne crée aucune donnée métier.
 
-Une gouvernance efficace des données nécessite plus que le contrôle de l’accès : elle exige une visibilité sur vos ressources de données, la responsabilité de la façon dont elles sont utilisées et les mécanismes d’application qui s’adaptent à votre organisation. À mesure que les plateformes de données augmentent en complexité, la gestion des définitions de tables, le suivi de la traçabilité des données, l’application des stratégies de rétention et le partage des données de manière sécurisée deviennent de plus en plus difficiles. Unity Catalog dans Azure Databricks fournit la base d’une gouvernance complète qui répond à ces défis par le biais de la gestion centralisée des métadonnées et de l’application des stratégies.
+## Arborescence
+| Dossier | Contenu |
+|---|---|
+| `docs/` | Taxonomie de tags, référentiel, plan d'action, runbooks, templates de livrables |
+| `sql/` | Scripts numérotés 00 à 06 (un par module) + tests de recette |
+| `tables/` | Contrats de table YAML (source de vérité des COMMENT / tags) |
+| `policies/` | Fonctions et policies ABAC, avec rollback |
+| `retention/` | Seed de la matrice de rétention (À VALIDER DPO) |
+| `jobs/` | Jobs Python (snapshot DDL, contrats, purge, archivage audit, propagation PII) |
+| `dashboards/` | Requêtes d'audit, de lineage et d'alertes |
+| `ci/` | Pipeline Azure DevOps dev → uat → prod |
+| `databricks.yml` | Databricks Asset Bundle (jobs planifiés) |
 
-Lorsque vous régissez des objets catalogue Unity, vous travaillez sur plusieurs fonctionnalités interconnectées. Vous documentez des tables et des colonnes avec des commentaires et des balises qui aident les consommateurs de données à découvrir et à comprendre vos ressources. Vous implémentez le contrôle d’accès basé sur les attributs (ABAC) à l’aide de balises et de stratégies régies qui appliquent automatiquement des autorisations affinées. Vous configurez des stratégies de rétention des données à l’aide de Delta Lake et de l’optimisation VACUUM prédictive pour gérer les coûts de stockage et répondre aux exigences de conformité.
+## Ordre d'exécution (en UAT d'abord)
+1. `sql/00_socle.sql`
+2. `jobs/apply_contracts.py` (commentaires + tags) puis `sql/01_table_definitions.sql`
+3. `policies/01_functions.sql` puis `policies/02_policies.sql` puis `sql/tests/02_abac_recette.sql`
+4. `sql/03_retention.sql` + `retention/retention_policy_seed.sql` (après validation DPO)
+5. `sql/04_lineage.sql`, `sql/05_audit.sql`
+6. `sql/06_delta_sharing.sql`
 
-Au-delà du contrôle d’accès, la gouvernance s’étend au suivi de la traçabilité des données qui montre comment les données circulent via vos pipelines, ce qui permet l’analyse d’impact et la résolution des problèmes. La journalisation d’audit capture qui a fait quoi et quand, en prenant en charge les enquêtes de sécurité et la conformité réglementaire. Pour la collaboration externe, OpenSharing (anciennement Delta Sharing) vous permet de partager des données avec des partenaires et des clients tout en conservant les contrôles de gouvernance sur ce à quoi ils peuvent accéder.
+## Remplacements avant usage
+`<ID_WS_PROD>`, `<ID_WS_UAT>`, `<URL_WS_*>`, `<SERVICE_CONNECTION>` sont à renseigner.
+Les durées de rétention sont des **hypothèses À VALIDER** par le DPO et le juridique.
 
-Ce module vous guide tout au long de l’implémentation de ces fonctionnalités de gouvernance dans votre environnement Azure Databricks. Vous explorez des techniques pour préserver les métadonnées, appliquer des stratégies à grande échelle, gérer le cycle de vie des données et partager des données en toute sécurité. En maîtrisant ces concepts, vous vous positionnez pour créer des plateformes de données qui équilibrent l’accessibilité avec le contrôle, ce qui permet à votre organisation de dériver de la valeur des données tout en respectant ses obligations de gouvernance.
-
-
+## Points à vérifier dans la doc Databricks (fonctionnalités évolutives)
+- ABAC, tags gouvernés : syntaxe `CREATE POLICY` et prérequis de compute.
+- `WITH RECURSIVE`, `current_recipient()` dans les vues partagées, lineage externe.
+- Schémas `system.access.*` activés au niveau metastore.
