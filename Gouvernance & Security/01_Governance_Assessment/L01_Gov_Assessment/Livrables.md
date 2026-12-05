@@ -1,52 +1,31 @@
-## Checklist de validation avant de considérer la Phase 1 terminée
+# L01 – Rapport d'audit technique Unity Catalog
 
-### Phase 1 — Validation Checklist
+## Checklist opérationnelle de réalisation
 
-- [ ] Le périmètre des catalogs de production est validé
-- [ ] Le compte d'audit dispose des droits nécessaires
-- [ ] Les catalogs et schemas sont inventoriés
-- [ ] Les tables et views sont inventoriées
-- [ ] Les colonnes sont inventoriées
-- [ ] Les tags existants sont extraits
-- [ ] Les permissions sont extraites
-- [ ] Les Row Filters et Column Masks sont recensés
-- [ ] Les policies ABAC sont examinées
-- [ ] La disponibilité du lineage est vérifiée
-- [ ] Les paramètres de rétention sont examinés
-- [ ] Les audit logs sont accessibles ou leur indisponibilité documentée
-- [ ] Les shares et recipients existants sont recensés
-- [ ] Les preuves sont archivées de façon sécurisée
-- [ ] Les findings sont validés avec les Data Owners
-- [ ] Le rapport de maturité est approuvé
+Nous allons commencer par le premier livrable de la mission : l'audit complet de l'existant Unity Catalog sur Azure Databricks.
 
+L'objectif est de produire un rapport professionnel permettant de répondre à ces questions :
 
-## Ce que nous devons obtenir à la fin de cette phase
+- Quels sont les objets réellement présents dans le Metastore ?
 
-### Phase 1 — Definition of Done
+- Les trois workspaces sont-ils correctement configurés ?
 
-Livrables de référence
+- Quels utilisateurs et groupes ont accès aux données ?
 
-- 1 toolkit SQL d'inventaire.
+- Les permissions sont-elles cohérentes avec les responsabilités métier ?
 
-- 1 notebook Python d'extraction.
+- Qui possède les catalogues, schémas et tables ?
 
-- 8 fichiers d'inventaire CSV.
+- Les données sont-elles correctement documentées ?
 
-- 1 catalogue de contrôles.
+- Les tags et mécanismes de classification sont-ils déjà utilisés ?
 
-- 1 matrice de maturité.
+- Quelles sont les faiblesses de sécurité et de gouvernance ?
 
-- 1 registre des écarts.
-
-- 1 rapport technique.
+- Quelles actions correctives faut-il planifier ?
 
 
+Règle de travail : toutes les étapes de ce premier audit sont en lecture seule. Nous ne modifions aucune permission, aucun tag, aucune table et aucun paramètre de production.
 
-<img width="1068" height="771" alt="image" src="https://github.com/user-attachments/assets/2df94433-5f18-40a0-a17e-f325c58fe716" />
 
-
-- 1 rapport exécutif.
-
-- 1 backlog de remédiation.
-
-- 1 dossier de preuves d'audit.
+<img width="956" height="731" alt="image" src="https://github.com/user-attachments/assets/564ee7e7-e2cf-4d00-85c8-f92f03186e64" />
